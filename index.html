@@ -137,8 +137,8 @@ function render(s){
     const label=x.kind==="buy"?"BUY":x.kind==="sell"?"SOLD":x.pass?"PASS":"SKIP";
     return `<div class="card${cls}">${imgHtml(x.uri,x.symbol,44)}<div><div><span class="sym">${esc(x.symbol||"?")}</span> <span class="chip ${tone}">${label}</span></div><div class="nm">${esc(x.name||"")}</div><div class="meta">${ago(x.ts)} ago${x.mc?" · $"+compact(x.mc):""}${x.age!=null?" · judged at "+x.age+"s":""}</div><div class="why">${esc(x.why||"")}</div></div></div>`}).join("")||'<div style="color:var(--dim)">Feed warming up…</div>';
   // positions
-  const rows=(s.positions||[]).map(p=>{const pnl=p.entryPrice?(p.priceNow/p.entryPrice-1)*100:0;
-    return `<tr>${tdImg(p)}<td>${ago(p.entryTs)}</td><td>$50</td><td>$${compact(p.priceNow)}</td><td class="${pnl>=0?"pos":"neg"}">${pnl>=0?"+":""}${pnl.toFixed(1)}%</td><td>$${compact(p.peak)}</td></tr>`}).join("");
+  const rows=(s.positions||[]).map(p=>{const pnl=p.entryMc?(p.liveMc/p.entryMc-1)*100:0;
+    return `<tr>${tdImg(p)}<td>${ago(p.entryTs)}</td><td>$${s.stake||50}</td><td>$${compact(p.liveMc)}</td><td class="${pnl>=0?"pos":"neg"}">${pnl>=0?"+":""}${pnl.toFixed(1)}%</td><td>$${compact(p.peakMc)}</td></tr>`}).join("");
   $("pos").innerHTML=rows||'<tr><td colspan="6">No open positions.</td></tr>';
   // closed
   const rows2=(s.closed||[]).slice(0,15).map(c=>{const held=(c.exitTs-c.entryTs)/1000;const hh=held<3600?(held/60).toFixed(1)+"m":(held/3600).toFixed(1)+"h";
